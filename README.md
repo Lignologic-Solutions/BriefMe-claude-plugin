@@ -50,6 +50,27 @@ Three skills (`create-agenda`, `edit-agenda`, `delete-agenda`), which are instru
 one connector URL, `https://briefme.us/mcp/claude`. There are no scripts, hooks, binaries or local
 servers.
 
+## What the connector's tools can do
+
+The BriefMe server at `https://briefme.us/mcp/claude` brings the tools below. They act only on
+BriefMe agendas: one whose edit link the conversation holds or, once you connect an account, one
+saved to that account.
+
+- **Publish:** `create_agenda` creates an agenda and publishes it at a share link. Anyone who has
+  the link can open the agenda and its live timer. The link is not listed or indexed anywhere.
+- **Change:** `update_agenda` renames an agenda. `add_block`, `update_block`, `reorder_blocks` and
+  `remove_block` add, edit, reorder and delete its topics.
+- **Delete:** `delete_agenda` deletes an agenda and its timer history permanently. Its share link
+  and edit link stop working at once, and it cannot be recovered. The `delete-agenda` skill has
+  Claude ask you to confirm first.
+- **Change access:** `rotate_edit_token` replaces the edit link: the old one stops working at once
+  for everyone who had it. `release_agenda` takes a saved agenda out of your account for good. Its
+  share link keeps working for 7 more days, then the agenda expires.
+- **Read only:** `get_agenda`, `get_shared_agenda` (the public agenda behind a share link someone
+  sent you) and `list_agendas` (your account's agendas) change nothing.
+- **Send and pay:** none of the tools sends email, messages or invitations, posts to another
+  service, or takes or makes a payment.
+
 ## Data
 
 Claude sends BriefMe, at `https://briefme.us/mcp/claude`, the meeting and topic titles, durations
