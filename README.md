@@ -5,34 +5,9 @@ builds a timed agenda in BriefMe where every topic gets its own timebox. Use it 
 retros, workshops or any meeting that has to finish on time. Later, ask for changes in plain
 language, and only the topics you mention change.
 
-## Install
+## Getting started
 
-**Claude on the web, the desktop app and Cowork**
-
-1. Open **Customize > Plugins**. Add BriefMe from **Discover** once it is listed, or choose
-   **Add > Add marketplace** and enter `Lignologic-Solutions/BriefMe-claude-plugin`.
-2. Open the plugin's **Connectors** tab, then add and connect the BriefMe connector. Adding a
-   plugin does not connect its connector. On Team and Enterprise plans, an Owner adds the
-   connector for the organization first, and members then connect.
-
-Skills in chat need **Code execution and file creation** on, under **Settings > Capabilities**.
-
-**Claude Code**
-
-In a session (version 2.1.275 or later):
-
-```text
-/plugin install briefme --marketplace Lignologic-Solutions/BriefMe-claude-plugin
-```
-
-Or from your shell:
-
-```bash
-claude plugin marketplace add Lignologic-Solutions/BriefMe-claude-plugin
-claude plugin install briefme@briefme
-```
-
-A plugin you add on claude.ai also reaches Claude Code as a synced plugin.
+The setup guide for every Claude app is at https://briefme.us/docs/mcp.
 
 ## Use it
 
@@ -74,8 +49,8 @@ saved to that account.
 ## Data
 
 Claude sends BriefMe, at `https://briefme.us/mcp/claude`, the meeting and topic titles, durations
-and descriptions you ask for, and the agenda's share and edit tokens. If you connect a BriefMe
-account, requests also carry an OAuth access token. Like any website, BriefMe sees standard
+and descriptions you ask for, and the codes in the agenda's share and edit links. If you connect
+a BriefMe account, requests also carry proof of that sign-in. Like any website, BriefMe sees standard
 request details such as the network address.
 
 Agendas created without an account expire after 7 days. Saved agendas do not expire. BriefMe
@@ -87,8 +62,8 @@ shares your data with no one.
 An account is optional. Creating and running agendas needs none. On Claude on the web, the
 desktop app and Cowork, when you ask for something that needs your account, such as your saved
 agendas, Claude shows a Connect button. Select it to sign in to BriefMe with Google or
-Microsoft. In Claude Code, Claude tells you to sign in instead: run `/mcp`, choose the briefme
-server and sign in from there. You can also sign in on briefme.us to save agendas.
+Microsoft. In Claude Code, Claude tells you how to sign in. You can also sign in on briefme.us
+to save agendas.
 
 ## Links
 
